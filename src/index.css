@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Plus Jakarta Sans', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+    --font-kai: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    color: #111827;
+    background-color: #f6f8fa;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tiptap Editor Typography & Document Flow */
+.answer-editor-content {
+  outline: none;
+  min-height: 460px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1f2937;
+  word-break: break-word;
+}
+
+.answer-editor-content::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.answer-editor-content p {
+  margin-top: 0;
+  margin-bottom: 0.85em;
+}
+
+.answer-editor-content p:last-child {
+  margin-bottom: 0;
+}
+
+.answer-editor-content h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1.25em 0 0.6em;
+  color: #111827;
+}
+
+.answer-editor-content h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 1.15em 0 0.55em;
+  color: #111827;
+}
+
+.answer-editor-content h3 {
+  font-size: 1.075rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 1em 0 0.5em;
+  color: #111827;
+}
+
+.answer-editor-content ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 0.6em 0 0.9em;
+}
+
+.answer-editor-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 0.6em 0 0.9em;
+}
+
+.answer-editor-content li {
+  margin-bottom: 0.3em;
+}
+
+.answer-editor-content li p {
+  margin-bottom: 0.25em;
+}
+
+.answer-editor-content blockquote {
+  border-left: 2px solid #d1d5db;
+  padding-left: 1em;
+  color: #4b5563;
+  margin: 0.8em 0;
+}
+
+.answer-editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Custom NodeView Float / Inline Layout support */
+.answer-image-node-wrapper[data-wrap="block"] {
+  display: block;
+  clear: both;
+  margin: 16px 0;
+}
+
+.answer-image-node-wrapper[data-wrap="inline"] {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 6px;
+}
+
+.answer-image-node-wrapper[data-wrap="float-left"] {
+  float: left;
+  margin: 4px 20px 14px 0;
+  max-width: 65%;
+}
+
+.answer-image-node-wrapper[data-wrap="float-right"] {
+  float: right;
+  margin: 4px 0 14px 20px;
+  max-width: 65%;
+}
+
+/* Make sure Tiptap node view wrappers preserve float behavior */
+.ProseMirror .react-renderer.node-answerImage {
+  display: contents;
+}
+
+.ProseMirror .react-renderer.node-imageGroup {
+  display: block;
+  clear: both;
+}
+
+/* Scheme 2: Compact Drag-to-Collapse Mode */
+.editor-compact-drag-mode .answer-image-node-wrapper[data-wrap="float-left"],
+.editor-compact-drag-mode .answer-image-node-wrapper[data-wrap="float-right"],
+.editor-compact-drag-mode .answer-image-node-wrapper[data-wrap="block"] {
+  float: none !important;
+  display: block !important;
+  clear: both !important;
+  max-width: 100% !important;
+  margin: 8px 0 !important;
+}
+
+.editor-compact-drag-mode .answer-editor-content p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.5em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: #f9fafb;
+  border: 1px dashed #e5e7eb;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.editor-compact-drag-mode .answer-editor-content h1,
+.editor-compact-drag-mode .answer-editor-content h2,
+.editor-compact-drag-mode .answer-editor-content h3 {
+  margin: 0.5em 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: #f3f4f6;
+  font-size: 14px;
+}
+
+/* Scheme 4: Subtle paragraph framing during Wrap-Anchor dragging */
+.editor-wrap-anchor-drag-mode .answer-editor-content p {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px dashed #dbeafe;
+  background-color: #f8fbff;
+}
+
+/* Subtle arrival highlight pulse after moving an image */
+@keyframes arrivalPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+.animate-arrival-pulse {
+  animation: arrivalPulse 1.1s ease-out 1;
+}
+
+/* Range slider styling for angle fine-tuning */
+input[type="range"].precision-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].precision-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #e5e7eb;
+}
+
+input[type="range"].precision-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  margin-top: -6px;
+  transition: transform 120ms ease;
+}
+
+input[type="range"].precision-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].precision-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #e5e7eb;
+}
+
+input[type="range"].precision-slider::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}

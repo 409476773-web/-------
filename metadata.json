@@ -1,0 +1,6 @@
+{
+  "name": "高校主观题在线作答编辑器",
+  "description": "面向高校教育 SaaS 的学生主观题富文本作答工作台，支持图文混排、非破坏性图片裁切旋转与多图手写答案拖拽排序。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
